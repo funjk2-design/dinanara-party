@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7b1726">
+  <title>🎄 DINANARARO Christmas Bell Party ☃️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--red:#7b1726;--deep:#3e1019;--green:#174c3a;--gold:#d8b56d;--cream:#fff9ee;--ink:#2d2924;--muted:#81766b}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 5%,#fff4dc 0,#f7ead8 40%,#efe0cc 100%);color:var(--ink);font-family:"Gowun Dodum",sans-serif}
+    header{background:linear-gradient(135deg,var(--deep),var(--red) 58%,#9b2935);color:#fff8e9;text-align:center;padding:42px 18px 34px;position:relative;overflow:hidden;border-bottom:5px solid var(--gold)}
+    header:before,header:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;color:#f6e8c8;opacity:.35;font-size:25px;letter-spacing:12px;white-space:nowrap}
+    header:before{top:14px;left:-8px}header:after{bottom:12px;right:-8px}
+    .eyebrow{letter-spacing:4px;font-size:11px;color:#e8ce95;text-transform:uppercase}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(28px,6vw,48px);line-height:1.12;margin:13px 0 8px;color:#fff5df}
+    .subtitle{color:#f1dfc1;font-size:14px}
+    .wrap{width:min(980px,calc(100% - 28px));margin:24px auto 56px}
+    .notice{background:#fff4d9;border:1px solid #e6cf9b;padding:12px 15px;border-radius:12px;font-size:13px;color:#69552d;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .panel{background:rgba(255,252,245,.94);border:1px solid #e7d9c3;border-radius:18px;padding:19px;box-shadow:0 8px 24px #53351a12}
+    .wide{grid-column:1/-1}.panel h2{font-size:20px;margin:0 0 14px;color:var(--green)}
+    .panel h2 span{margin-right:7px}
+    label{display:block;font-size:13px;color:#6c5c4c;margin:10px 0 5px}
+    input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d9cbb7;border-radius:10px;background:#fffdf8;font:inherit;color:var(--ink);outline-color:var(--gold)}
+    textarea{min-height:82px;resize:vertical}
+    button{border:0;border-radius:10px;padding:10px 15px;background:var(--red);color:white;font:inherit;cursor:pointer;font-weight:bold}
+    button:hover{filter:brightness(1.08)}button.secondary{background:var(--green)}button.gold{background:#a77a2c}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+    .entry{border-top:1px solid #eee2d1;padding:13px 0}.entry:first-child{border-top:0}
+    .entry-title{font-weight:bold;color:#4c2b25}.meta{font-size:12px;color:var(--muted);margin:4px 0 7px}
+    .comment{margin:7px 0 0 12px;padding:7px 10px;border-left:2px solid var(--gold);background:#fbf4e8;border-radius:0 8px 8px 0;font-size:13px}
+    .comment-form{display:flex;gap:6px;margin-top:9px}.comment-form input{padding:8px}.comment-form button{padding:8px 11px;white-space:nowrap}
+    .pill{display:inline-block;background:#e8f0e8;color:#24513c;border-radius:30px;padding:3px 9px;font-size:11px}
+    .money{font-variant-numeric:tabular-nums;font-weight:bold}
+    .totals{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f5eddf;border-radius:12px;padding:12px;margin:12px 0}
+    .total-label{font-size:12px;color:var(--muted)}.total-value{font-size:20px;font-weight:bold;color:var(--red)}
+    .check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:5px}
+    .empty{color:#9a8d7d;font-size:13px;padding:12px 0}
+    .status{font-size:12px;margin-top:10px;color:#6b5c4b}.status.ok{color:#246044}.status.err{color:#a32632}
+    footer{text-align:center;color:#897b6a;font-size:12px;padding:10px 0 30px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:16px}.wrap{width:calc(100% - 20px)}header{padding-top:38px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">A little magic, a lot of memories</div>
+  <h1>🎄 DINANARARO<br>Christmas Bell Party ☃️</h1>
+  <div class="subtitle">우리 모두의 아이디어로 완성하는 크리스마스 파티</div>
+</header>
+<main class="wrap">
+  <div class="notice">🔔 이 페이지는 초대 링크를 가진 사람이 함께 사용하는 공동 기획판입니다. 비밀번호나 회원가입 없이 참여할 수 있으므로 링크를 받은 사람은 내용을 보고 추가할 수 있어요.</div>
+  <div class="grid">
+    <section class="panel wide">
+      <h2><span>💌</span>파티 아이디어 & 댓글</h2>
+      <form id="ideaForm">
+        <div class="row">
+          <div><label for="ideaName">작성자</label><input id="ideaName" maxlength="40" placeholder="이름 또는 별명" required></div>
+          <div><label for="ideaCategory">분류</label><select id="ideaCategory"><option>전체 아이디어</option><option>장소</option><option>음식</option><option>드레스코드</option><option>게임·이벤트</option><option>음악·공연</option><option>기타</option></select></div>
+        </div>
+        <label for="ideaTitle">아이디어 제목</label><input id="ideaTitle" maxlength="100" placeholder="예: 크리스마스 복고 드레스코드" required>
+        <label for="ideaBody">내용</label><textarea id="ideaBody" maxlength="1500" placeholder="생각한 내용을 자유롭게 적어주세요."></textarea>
+        <p><button type="submit">아이디어 등록하기 ✨</button></p>
+      </form>
+      <div id="ideas"><div class="empty">연결 후 등록된 아이디어가 여기에 표시됩니다.</div></div>
+    </section>
+    <section class="panel">
+      <h2><span>💰</span>파티 예산 관리</h2>
+      <label for="budgetLimit">전체 예산 목표 (원)</label><div class="row"><input id="budgetLimit" type="number" min="0" step="1000" placeholder="예: 500000"><button id="saveBudget" class="secondary" type="button">저장</button></div>
+      <div class="totals">
+        <div><div class="total-label">예산 목표</div><div class="total-value" id="budgetTotal">미설정</div></div>
+        <div><div class="total-label">예상/실제 지출 합계</div><div class="total-value" id="spentTotal">0원</div></div>
+      </div>
+      <form id="expenseForm">
+        <label for="expenseName">항목</label><input id="expenseName" maxlength="100" placeholder="예: 케이크" required>
+        <div class="row">
+          <div><label for="expenseAmount">금액 (원)</label><input id="expenseAmount" type="number" min="0" required placeholder="30000"></div>
+          <div><label for="expenseType">구분</label><select id="expenseType"><option>예상</option><option>실제 지출</option></select></div>
+        </div>
+        <label for="expenseBy">등록자</label><input id="expenseBy" maxlength="40" placeholder="이름 또는 별명">
+        <p><button type="submit" class="secondary">예산 항목 추가</button></p>
+      </form>
+      <div id="expenses"><div class="empty">등록된 예산 항목이 없습니다.</div></div>
+    </section>
+    <section class="panel">
+      <h2><span>🎁</span>최종 확정 목록</h2>
+      <form id="finalForm">
+        <label for="finalName">확정할 내용</label><input id="finalName" maxlength="140" placeholder="예: 파티 장소 - 다이닝룸" required>
+        <label for="finalBy">확정 담당자</label><input id="finalBy" maxlength="40" placeholder="이름 또는 별명">
+        <p><button type="submit" class="gold">확정 항목 추가</button></p>
+      </form>
+      <div id="finals"><div class="empty">아직 확정된 항목이 없습니다.</div></div>
+    </section>
+  </div>
+  <div id="connection" class="status">연결 설정이 필요합니다. 아래 설치 안내를 따라 Supabase를 연결해주세요.</div>
+</main>
+<footer>Made for a memorable Christmas · DINANARARO</footer>
+
+<script>
+(() => {
+  // Supabase 프로젝트를 만든 뒤 이 두 값을 입력하세요.
+  const SUPABASE_URL = "YOUR_SUPABASE_URL";
+  const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  const $ = id => document.getElementById(id);
+  const money = n => Number(n || 0).toLocaleString("ko-KR") + "원";
+  let db = null, budget = 0;
+
+  function status(message, kind="") { $("connection").textContent = message; $("connection").className = "status " + kind; }
+  function esc(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function needConnection() { status("먼저 설치 안내에 따라 Supabase URL과 anon key를 설정해주세요.", "err"); }
+  function timeLabel(value) { return value ? new Date(value).toLocaleString("ko-KR") : ""; }
+
+  async function loadIdeas() {
+    const {data,error}=await db.from("ideas").select("*").order("created_at",{ascending:false});
+    if(error) return status("아이디어를 불러오지 못했습니다: "+error.message,"err");
+    const host=$("ideas"); host.innerHTML="";
+    if(!data.length){host.innerHTML='<div class="empty">첫 번째 아이디어를 등록해보세요!</div>';return;}
+    for(const idea of data){
+      const wrap=document.createElement("article"); wrap.className="entry";
+      wrap.innerHTML=`<div class="entry-title">${esc(idea.title)} <span class="pill">${esc(idea.category)}</span></div>
+        <div class="meta">${esc(idea.author)} · ${esc(timeLabel(idea.created_at))}</div><div>${esc(idea.body||"")}</div>
+        <div class="comments" id="comments-${idea.id}"><div class="empty">댓글 불러오는 중…</div></div>
+        <form class="comment-form" data-idea="${idea.id}"><input name="author" maxlength="40" placeholder="이름" required><input name="body" maxlength="500" placeholder="댓글을 남겨주세요" required><button>등록</button></form>`;
+      host.appendChild(wrap); loadComments(idea.id);
+    }
+  }
+  async function loadComments(ideaId) {
+    const {data,error}=await db.from("comments").select("*").eq("idea_id",ideaId).order("created_at");
+    const host=$("comments-"+ideaId); if(!host)return;
+    if(error){host.textContent="댓글을 불러오지 못했습니다.";return;}
+    host.innerHTML=data.length?data.map(c=>`<div class="comment"><b>${esc(c.author)}</b> · ${esc(c.body)} <span class="meta">${esc(timeLabel(c.created_at))}</span></div>`).join(""):'<div class="empty">첫 댓글을 남겨보세요.</div>';
+  }
+  async function loadExpenses(){
+    const {data,error}=await db.from("expenses").select("*").order("created_at",{ascending:false});
+    if(error)return status("예산을 불러오지 못했습니다: "+error.message,"err");
+    $("expenses").innerHTML=data.length?data.map(x=>`<div class="entry"><div class="entry-title">${esc(x.title)} <span class="pill">${esc(x.kind)}</span></div><div class="meta">${esc(x.author||"")} · ${esc(timeLabel(x.created_at))}</div><span class="money">${money(x.amount)}</span></div>`).join(""):'<div class="empty">등록된 예산 항목이 없습니다.</div>';
+    const total=data.reduce((s,x)=>s+Number(x.amount||0),0); $("spentTotal").textContent=money(total); $("budgetTotal").textContent=budget?money(budget):"미설정"; $("budgetLimit").value=budget||"";
+  }
+  async function loadFinals(){
+    const {data,error}=await db.from("final_items").select("*").order("created_at",{ascending:false});
+    if(error)return status("확정 목록을 불러오지 못했습니다: "+error.message,"err");
+    $("finals").innerHTML=data.length?data.map(x=>`<div class="entry check"><input type="checkbox" ${x.done?"checked":""} data-final="${x.id}" aria-label="완료 여부"><div><div class="entry-title">${esc(x.title)}</div><div class="meta">담당: ${esc(x.author||"미정")} · ${esc(x.done?"완료":"진행 중")}</div></div></div>`).join(""):'<div class="empty">합의된 내용을 확정 목록에 추가해보세요.</div>';
+  }
+  async function loadBudget(){
+    const {data,error}=await db.from("settings").select("value").eq("key","budget_limit").maybeSingle();
+    if(error)return status("예산 목표를 불러오지 못했습니다: "+error.message,"err");
+    budget=data?Number(data.value):0; $("budgetLimit").value=budget||""; $("budgetTotal").textContent=budget?money(budget):"미설정";
+  }
+  $("ideaForm").addEventListener("submit",async e=>{
+    e.preventDefault(); if(!db)return needConnection();
+    const {error}=await db.from("ideas").insert({author:$("ideaName").value.trim(),category:$("ideaCategory").value,title:$("ideaTitle").value.trim(),body:$("ideaBody").value.trim()});
+    if(error)return status("등록 실패: "+error.message,"err"); e.target.reset(); status("아이디어가 등록됐어요!","ok"); loadIdeas();
+  });
+  $("ideas").addEventListener("submit",async e=>{
+    if(!e.target.matches(".comment-form"))return; e.preventDefault(); if(!db)return needConnection();
+    const f=e.target, values=new FormData(f);
+    const {error}=await db.from("comments").insert({idea_id:Number(f.dataset.idea),author:String(values.get("author")).trim(),body:String(values.get("body")).trim()});
+    if(error)return status("댓글 등록 실패: "+error.message,"err"); f.reset(); loadComments(Number(f.dataset.idea)); status("댓글이 등록됐어요!","ok");
+  });
+  $("expenseForm").addEventListener("submit",async e=>{
+    e.preventDefault(); if(!db)return needConnection();
+    const amount=Number($("expenseAmount").value); if(!Number.isFinite(amount)||amount<0)return;
+    const {error}=await db.from("expenses").insert({title:$("expenseName").value.trim(),amount,kind:$("expenseType").value,author:$("expenseBy").value.trim()});
+    if(error)return status("예산 항목 등록 실패: "+error.message,"err"); e.target.reset(); loadExpenses(); status("예산 항목이 추가됐어요!","ok");
+  });
+  $("saveBudget").addEventListener("click",async()=>{
+    if(!db)return needConnection(); const value=Number($("budgetLimit").value||0); if(value<0)return;
+    const {error}=await db.from("settings").upsert({key:"budget_limit",value:String(value)});
+    if(error)return status("예산 저장 실패: "+error.message,"err"); budget=value; loadExpenses(); status("전체 예산 목표를 저장했어요!","ok");
+  });
+  $("finalForm").addEventListener("submit",async e=>{
+    e.preventDefault(); if(!db)return needConnection();
+    const {error}=await db.from("final_items").insert({title:$("finalName").value.trim(),author:$("finalBy").value.trim()});
+    if(error)return status("확정 항목 등록 실패: "+error.message,"err"); e.target.reset(); loadFinals(); status("최종 확정 목록에 추가했어요!","ok");
+  });
+  $("finals").addEventListener("change",async e=>{
+    if(!e.target.matches("[data-final]"))return; if(!db)return needConnection();
+    const {error}=await db.from("final_items").update({done:e.target.checked}).eq("id",Number(e.target.dataset.final));
+    if(error){status("상태 변경 실패: "+error.message,"err");loadFinals();}else loadFinals();
+  });
+
+  if(SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY" && window.supabase){
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    (async()=>{status("공동 파티 보드에 연결하는 중…"); await Promise.all([loadIdeas(),loadExpenses(),loadFinals(),loadBudget()]); status("실시간 공동 기획 페이지에 연결됐어요. 새로고침해도 내용이 유지됩니다.","ok");
+      db.channel("party-live").on("postgres_changes",{event:"*",schema:"public"},()=>{loadIdeas();loadExpenses();loadFinals();loadBudget();}).subscribe();
+    })();
+  }
+})();
+</script>
+</body>
+</html>
