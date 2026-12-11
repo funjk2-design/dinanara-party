@@ -183,7 +183,7 @@
     if(error){status("상태 변경 실패: "+error.message,"err");loadFinals();}else loadFinals();
   });
 
-  if(SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY" && window.supabase){
+  if(SUPABASE_URL.startsWith("https://eiyznqudalbbnduqabrk.supabase.co") && SUPABASE_ANON_KEY!=="sb_publishable_0OmAn11ZzFZ0Yi68008qNQ_Y8qj9yJf" && window.supabase){
     db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
     (async()=>{status("공동 파티 보드에 연결하는 중…"); await Promise.all([loadIdeas(),loadExpenses(),loadFinals(),loadBudget()]); status("실시간 공동 기획 페이지에 연결됐어요. 새로고침해도 내용이 유지됩니다.","ok");
       db.channel("party-live").on("postgres_changes",{event:"*",schema:"public"},()=>{loadIdeas();loadExpenses();loadFinals();loadBudget();}).subscribe();
